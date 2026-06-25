@@ -1,0 +1,46 @@
+
+movies = {
+    "Avatar": ["Action", "Adventure", "Sci-Fi"],
+    "Titanic": ["Romance", "Drama"],
+    "The Avengers": ["Action", "Adventure", "Sci-Fi"],
+    "Iron Man": ["Action", "Sci-Fi"],
+    "Spider-Man": ["Action", "Adventure"],
+    "Frozen": ["Animation", "Family"],
+    "Finding Nemo": ["Animation", "Family"],
+    "Toy Story": ["Animation", "Comedy", "Family"],
+    "The Lion King": ["Animation", "Drama"],
+    "Jumanji": ["Adventure", "Fantasy"],
+    "Harry Potter": ["Adventure", "Fantasy"],
+    "Doctor Strange": ["Action", "Fantasy", "Sci-Fi"]
+}
+def similarity(movie1, movie2):
+    genres1 = set(movies[movie1])
+    genres2 = set(movies[movie2])
+    common = genres1.intersection(genres2)
+    score = len(common)
+    return score
+def recommend(movie_name):
+    if movie_name not in movies:
+        print("Movie not found!")
+        return
+    recommendations = []
+    for movie in movies:
+        if movie != movie_name:
+            score = similarity(movie_name, movie)
+            recommendations.append((movie, score))
+    recommendations.sort(key=lambda x: x[1], reverse=True)
+    print("\nRecommended Movies for:", movie_name)
+    print("-" * 40)
+    for movie, score in recommendations[:5]:
+        print(f"{movie} (Similarity Score: {score})")
+while True:
+    print("\n===== MOVIE RECOMMENDATION SYSTEM =====")
+    print("Available Movies:")
+    for movie in movies.keys():
+        print("-", movie)
+    movie_name = input("\nEnter a movie name: ")
+    recommend(movie_name)
+    choice = input("\nDo you want another recommendation? (yes/no): ")
+    if choice.lower() != "yes":
+        print("Thank You!")
+        break
